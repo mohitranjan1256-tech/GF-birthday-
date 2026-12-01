@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favourite Person ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Georgia,serif;color:#fff;text-align:center;background:linear-gradient(145deg,#210d35,#642b69,#b85c83);overflow-x:hidden}
+section{padding:65px 18px;position:relative}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:35px 18px}
+h1{font-size:clamp(2rem,7vw,3.3rem);color:#ffd4e6;margin:14px 0}
+h2{color:#ffe0ed;margin-bottom:16px}
+p{font-size:17px;line-height:1.8}
+.heart{font-size:64px;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+button{border:0;border-radius:30px;background:#ff76a9;color:#fff;padding:14px 25px;font-size:16px;margin-top:24px;cursor:pointer;box-shadow:0 8px 25px #17071e55}
+button:hover{background:#ff4f91}
+.card{max-width:720px;margin:22px auto;padding:28px;background:#ffffff18;border:1px solid #ffffff35;border-radius:22px;backdrop-filter:blur(8px);box-shadow:0 12px 35px #17071e35}
+.gallery{max-width:1050px;margin:28px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gallery img{width:100%;height:340px;object-fit:cover;border-radius:18px;border:2px solid #ffd4e6;box-shadow:0 8px 24px #17071e55}
+#countdown{font-size:clamp(18px,4vw,25px);color:#ffe0ed;margin-top:24px}
+#surprise{display:none;margin-top:24px;color:#ffe4ef}
+footer{padding:30px;color:#ffe0ed}
+.float{position:fixed;bottom:-35px;z-index:0;pointer-events:none;animation:rise linear forwards}
+@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+.content{position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="content">
+<section class="hero">
+  <div class="heart">❤️</div>
+  <h1>For My Favourite Person</h1>
+  <p>Someone very special was born on 2 December…<br>and that someone makes my world brighter.</p>
+  <h2 style="margin-top:25px">🎂 2 December 🎂</h2>
+  <div id="countdown">Loading countdown…</div>
+  <button onclick="document.getElementById('letter').scrollIntoView()">Open your surprise 💌</button>
+</section>
+
+<section id="letter">
+  <h1>A Little Letter For You 💗</h1>
+  <div class="card">
+    <p>
+      Happy Birthday to a truly special person! ❤️<br><br>
+      Every conversation, every laugh, every silly moment and every memory
+      we make has its own place in my heart. I'm grateful for all the little
+      moments that have become beautiful memories.<br><br>
+      I hope this new year brings you happiness, confidence, success,
+      peaceful days and all the lovely things you wish for.
+      Keep smiling and keep being wonderfully you. 🌷<br><br>
+      <b>Today is your day. You deserve to feel celebrated. ❤️</b>
+    </p>
+  </div>
+</section>
+
+<section>
+  <h1>Our Little Memory Gallery 📸</h1>
+  <p>A few moments I wanted to keep close.</p>
+  <div class="gallery">
+    <img src="photos/birthday-girl.jpg" alt="Birthday girl">
+    <img src="photos/together-1.jpg" alt="A favourite memory together">
+    <img src="photos/together-2.png" alt="Another favourite memory together">
+  </div>
+</section>
+
+<section>
+  <h1>One More Little Surprise 🎁</h1>
+  <div class="card">
+    <p>There's one more message waiting for you…</p>
+    <button onclick="document.getElementById('surprise').style.display='block'">Tap to reveal 💝</button>
+    <div id="surprise">
+      <h2 style="margin-top:22px">Happy Birthday! ❤️</h2>
+      <p>May your days be full of laughter, lovely surprises and memories worth keeping. Here's to your special day! 🌹✨</p>
+      <div style="font-size:42px;margin-top:12px">💗 🌷 🎂 ✨</div>
+    </div>
+  </div>
+</section>
+<footer>Made with care, just for you ❤️</footer>
+</div>
+
+<script>
+function updateCountdown(){
+  const now = new Date();
+  let year = now.getFullYear();
+  let target = new Date(year, 11, 2, 0, 0, 0);
+  if(now >= target) target = new Date(year + 1, 11, 2, 0, 0, 0);
+  const ms = target - now;
+  const d = Math.floor(ms / 86400000);
+  const h = Math.floor(ms / 3600000) % 24;
+  const m = Math.floor(ms / 60000) % 60;
+  const s = Math.floor(ms / 1000) % 60;
+  document.getElementById("countdown").textContent =
+    `${d} days · ${h} hours · ${m} minutes · ${s} seconds ❤️`;
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+function makeFloating(){
+  const el=document.createElement("div");
+  el.className="float";
+  el.textContent=["❤️","💕","🌹","✨"][Math.floor(Math.random()*4)];
+  el.style.left=Math.random()*100+"vw";
+  el.style.fontSize=(16+Math.random()*22)+"px";
+  el.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),10000);
+}
+setInterval(makeFloating,650);
+</script>
+</body>
+</html>
